@@ -9,7 +9,7 @@
 | Base branch | `dev` (this document was checked against `dev` at commit `579a279`, 2026-11-21) |
 | Design / wireframes | Not linked yet (OI-02) |
 | Tracking | Team tracker sheet "SAGIP-AI_CCRVibe2.0" (Progress Checklist, Risk Log, Issue Log tabs) and the GitHub Projects board |
-| Related docs | [DOCUMENTATION.md](DOCUMENTATION.md), [priority-weights.md](priority-weights.md), [local-severity-design.md](local-severity-design.md), [handoffs/ai-benchmarking.md](handoffs/ai-benchmarking.md) |
+| Related docs | [DOCUMENTATION.md](../DOCUMENTATION.md), [priority-weights.md](../priority-weights.md), [local-severity-design.md](../local-severity-design.md), [ai-benchmarking.md](ai-benchmarking.md) |
 
 **How to read this document.** Sections 1 to 3 explain *why* and *who*. Section 4 is the picture of the whole system: read it before anything else. Sections 5 to 9 are the exact rules, fields and endpoints. Sections 10 and 11 cover limits and launch. Anything we do not know yet is in the **Open items** table at the end, with an owner. Nothing in this document is a guess: every rule points to the file it comes from.
 
@@ -436,7 +436,7 @@ score = 100 × ( 0.45 × severity_norm
 Each term is rounded to 1 decimal, then the sum is rounded to 1 decimal. Bands: P1 at 80 or more, P2 at 60 or more, P3 at 40 or more, P4 below 40.
 
 - Before review, the score uses the **AI draft** type and severity (a "draft score"). After review, it uses the **confirmed** values.
-- Worked example: a high flood in a mid-size area (0.5) with mid risk (0.5) = 33.75 + 12.5 + 7.5 + 12.75 = **66.5, P2**. More examples are in [priority-weights.md](priority-weights.md).
+- Worked example: a high flood in a mid-size area (0.5) with mid risk (0.5) = 33.75 + 12.5 + 7.5 + 12.75 = **66.5, P2**. More examples are in [priority-weights.md](../priority-weights.md).
 - **Weights status:** `priority-weights.md` says the weights were finalized on 2026-10-25 with a reason for each. The project goal still calls them placeholders. The team must say which is true (OI-03).
 - Area population and risk are Cebu City simulation data, not official data (ISS-020, tracker Backend 20).
 
@@ -648,7 +648,7 @@ RLS is on for all 9 tables. Staff (`is_staff()`) can read every table; anyone ca
 | 15 | `POST /api/auth/logout` | None needed | | `204` |
 | 16 | `GET /api/auth/me` | Staff | | `200` staff object |
 
-All errors return JSON `{ error: "..." }` with the status codes in section 6.2. Example responses are in [DOCUMENTATION.md section 10.3](DOCUMENTATION.md#103-example-responses).
+All errors return JSON `{ error: "..." }` with the status codes in section 6.2. Example responses are in [DOCUMENTATION.md section 10.3](../DOCUMENTATION.md#103-example-responses).
 
 ### 8.2 Screens and the data they use
 
