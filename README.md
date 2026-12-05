@@ -123,7 +123,7 @@ SAGIP-AI gives citizens one simple way to report an emergency (photo, short desc
 | How is a report ranked? | [DOCUMENTATION.md §6.6–6.7](docs/DOCUMENTATION.md#66-priority-score) · [priority-weights.md](docs/priority-weights.md) · `src/lib/scoring/index.ts` |
 | How is the data protected? | [DOCUMENTATION.md §9.3](docs/DOCUMENTATION.md#93-security-supabase-rls) (row-level security, private photo bucket) |
 | What are the known risks and gaps? | [DOCUMENTATION.md §16](docs/DOCUMENTATION.md#16-known-issues-caveats--open-questions) |
-| How was the model trained? | [training/README.md](https://github.com/helidastar/SAGIP-AI/blob/dev/training/README.md) |
+| How was the model trained? | [training/README.md](training/README.md) |
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -189,7 +189,9 @@ SAGIP-AI/
 ├── models/              # Trained .onnx + labels.json (git-ignored; fetched from Supabase at build).
 ├── public/brand/        # Logo files (SVG and PNG).
 ├── tests/               # Unit tests (node:test), run with npm test.
-└── docs/                # DOCUMENTATION.md, ONBOARDING.md, AI log, demo script, handoff notes.
+└── docs/                # DOCUMENTATION.md, ONBOARDING.md, design notes, demo script.
+    ├── handoffs/        # AI log (ai-benchmarking.md) and backend handoff.
+    └── training-runs/   # Metrics and confusion matrix per training run.
 ```
 
 One Next.js app holds both the pages and the API (a modular monolith), so there is one thing to deploy to Vercel. The database lives as SQL migrations under `supabase/`, and the AI tooling (benchmark, training) sits beside the app because it is run by hand, not deployed.
@@ -208,8 +210,8 @@ The team shares one Supabase project, already migrated and seeded, so there is n
    ```bash
    git clone https://github.com/helidastar/SAGIP-AI.git
    cd SAGIP-AI
-   git checkout dev
-   npm install
+   npm install          # main has the final, presented build
+   git checkout dev     # only when you are making changes
    ```
 
 3. Copy `.env.example` to `.env.local`, fill in the Supabase values, and set `AI_PROVIDER=mock` so you don't use the shared free Gemini quota.
@@ -290,7 +292,7 @@ npm run dataset:prepare -- --dry-run        # check training photos before build
 npm run export:training-data -- --dry-run   # preview reviewed reports as new training data
 ```
 
-See [benchmark/README.md](https://github.com/helidastar/SAGIP-AI/blob/dev/benchmark/README.md) and [training/README.md](https://github.com/helidastar/SAGIP-AI/blob/dev/training/README.md).
+See [benchmark/README.md](benchmark/README.md) and [training/README.md](training/README.md).
 
 ### Tests
 
@@ -322,7 +324,7 @@ npm run smoke:staff  # staff API smoke test against a running npm run dev
 
 ## Contributing
 
-Work goes from a team branch into `dev`, then into `main` through pull requests. `main` is protected and needs one approval. We only use these branches: `dev`, `feat/backend`, `feat/AI`, `UI/admin` and `UI/citizen`.
+`main` holds the final build, presented to the instructor on 2026-11-23. Work goes from a team branch into `dev`, then into `main` through pull requests. `main` is protected and needs one approval. We only use these branches: `dev`, `feat/backend`, `feat/AI`, `UI/admin` and `UI/citizen`.
 
 1. Update your team branch from `dev` (for example `git checkout UI/admin && git merge dev`)
 2. Commit with a one-line message in the form `type(scope): what changed` (e.g. `feat(ai): add local onnx classifier provider`)
@@ -351,8 +353,8 @@ Work goes from a team branch into `dev`, then into `main` through pull requests.
 | [docs/demo-script.md](docs/demo-script.md) | The final demo flow, the numbers to say and the limits to state. |
 | [docs/handoffs/backend-handoff.md](docs/handoffs/backend-handoff.md) | Backend endpoints, tables and open items. |
 | [docs/training-runs/2026-09-23/](docs/training-runs/2026-09-23/) | Training run metrics, labels and confusion matrix. |
-| [benchmark/README.md](https://github.com/helidastar/SAGIP-AI/blob/dev/benchmark/README.md) | How to build and run the labeled-photo benchmark. |
-| [training/README.md](https://github.com/helidastar/SAGIP-AI/blob/dev/training/README.md) | Photo sources (with CC BY credits), and how to train the local model. |
+| [benchmark/README.md](benchmark/README.md) | How to build and run the labeled-photo benchmark. |
+| [training/README.md](training/README.md) | Photo sources (with CC BY credits), and how to train the local model. |
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -366,7 +368,7 @@ A report moves through 7 statuses: `received`, `pending_review`, `classified`, `
 
 ## Acknowledgments
 
-* Public disaster photo datasets used to train our classifier, listed with their licenses in [training/README.md](https://github.com/helidastar/SAGIP-AI/blob/dev/training/README.md)
+* Public disaster photo datasets used to train our classifier, listed with their licenses in [training/README.md](training/README.md)
 * [Google AI Studio](https://aistudio.google.com) for the Gemini free tier
 * [Supabase](https://supabase.com) and [Vercel](https://vercel.com) free tiers
 * [ONNX Runtime](https://onnxruntime.ai) and [sharp](https://sharp.pixelplumbing.com)
