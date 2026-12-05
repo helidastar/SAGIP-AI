@@ -349,7 +349,7 @@ Work goes from a team branch into `dev`, then into `main` through pull requests.
 | [docs/priority-weights.md](docs/priority-weights.md) | Why each priority weight is what it is, with worked examples and rejected alternatives. |
 | [docs/handoffs/ai-benchmarking.md](docs/handoffs/ai-benchmarking.md) | AI status, benchmark results, live test log and open AI issues. |
 | [docs/demo-script.md](docs/demo-script.md) | The final demo flow, the numbers to say and the limits to state. |
-| [docs/backend-handoff.md](docs/backend-handoff.md) | Backend endpoints, tables and open items. |
+| [docs/handoffs/backend-handoff.md](docs/handoffs/backend-handoff.md) | Backend endpoints, tables and open items. |
 | [docs/training-runs/2026-09-23/](docs/training-runs/2026-09-23/) | Training run metrics, labels and confusion matrix. |
 | [benchmark/README.md](https://github.com/helidastar/SAGIP-AI/blob/dev/benchmark/README.md) | How to build and run the labeled-photo benchmark. |
 | [training/README.md](https://github.com/helidastar/SAGIP-AI/blob/dev/training/README.md) | Photo sources (with CC BY credits), and how to train the local model. |
